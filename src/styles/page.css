@@ -1,0 +1,254 @@
+/* Project Park Gallery.
+   One typeface (Fraunces, in two weights), a paper ground, one green for what can be pressed. The park is the
+   only colourful thing on the page, and the page is the table it stands on: the paper here and the ground the park
+   is drawn over are the same colour (PAPER in src/park/palette.js). */
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../fonts/fraunces-latin-opsz.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #e9eae3;
+  --paper-2: #dfe1d8;
+  --ink: #1d201b;
+  --ink-2: #3b4038;
+  --muted: #545a50;
+  --line: rgb(29 32 27 / 0.14);
+  --edge: rgb(29 32 27 / 0.5);
+  --accent: #1a5033; /* 7.7 to 1 on the paper, so a link reads as easily as a sentence */
+  --on-accent: #f4f6ef;
+
+  --s-4: 4px; --s-8: 8px; --s-12: 12px; --s-16: 16px; --s-24: 24px; --s-32: 32px; --s-48: 48px; --s-64: 64px; --s-96: 96px; --s-128: 128px;
+  --r-8: 8px; --r-12: 12px; --r-20: 20px;
+  --gutter: 80px;
+  --bar: 72px;
+  --words: min(41.666%, 520px); /* five of twelve columns */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hand: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --font: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { height: 100%; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+/* there for whoever listens to the page, not for whoever looks at it */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { width: min(100% - 2 * var(--gutter), 1280px); margin-inline: auto; }
+
+/* ---------- type ---------- */
+.title { font-size: 72px; line-height: 0.98; letter-spacing: -0.04em; font-weight: 500; }
+.h2 { font-size: 48px; line-height: 1.02; letter-spacing: -0.032em; font-weight: 500; }
+.h3 { font-size: 28px; line-height: 1.12; letter-spacing: -0.015em; font-weight: 500; }
+.lead { font-size: 20px; line-height: 1.4; color: var(--ink-2); max-width: 30em; }
+.small { font-size: 14px; line-height: 1.45; }
+.label { font-size: 13px; line-height: 1.4; font-weight: 500; color: var(--muted); }
+
+/* ---------- what can be pressed ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-8);
+  height: 44px; padding: 0 var(--s-24); border-radius: var(--r-8);
+  font-size: 16px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none;
+  transition: background-color 150ms var(--hand), border-color 150ms var(--hand), color 150ms var(--hand), transform 150ms var(--hand);
+}
+.btn.solid { background: var(--accent); color: var(--on-accent); }
+.btn.solid:hover { background: color-mix(in srgb, var(--accent) 86%, var(--ink)); transform: translateY(-1px); }
+.btn.outline { border: 1px solid var(--edge); color: var(--ink); background: var(--paper); }
+.btn.outline:hover { border-color: var(--ink); transform: translateY(-1px); }
+.btn:active { transform: translateY(1px) scale(0.985); transition-duration: 90ms; }
+/* a link: the green, with a hairline under it that thickens under the pointer. `tall` is one that stands alone and is
+   44 px to the touch; the line is then under its words, not under the whole of it */
+.link { color: var(--accent); text-decoration: none; font-weight: 500; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.link:hover { border-bottom-width: 2px; padding-bottom: 0; }
+.link.tall { display: inline-flex; align-items: center; min-height: 44px; border: 0; padding: 0; }
+.link.tall > span { border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.link.tall:hover > span { border-bottom-width: 2px; padding-bottom: 0; }
+.quiet { font-size: 14px; font-weight: 500; color: var(--ink-2); min-height: 44px; padding: 0 var(--s-8); white-space: nowrap; }
+.quiet:hover { color: var(--ink); }
+
+/* ---------- the bar across the top ---------- */
+.bar { position: fixed; inset: 0 0 auto; z-index: 30; height: var(--bar); background: var(--paper); border-bottom: 1px solid var(--line); }
+.bar .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s-24); }
+.brand { font-size: 18px; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.bar-links { display: flex; align-items: center; gap: var(--s-24); font-size: 14px; }
+
+/* ---------- the page: the park fills it, the words lie over its left side ---------- */
+.page { position: relative; height: 100svh; min-height: 560px; padding-top: var(--bar); }
+.stage { position: absolute; inset: var(--bar) 0 0 0; overflow: hidden; background: var(--paper); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.page[data-mode='walk'] .stage { touch-action: none; } /* walking, a finger on the park steers; otherwise it may scroll the page */
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 600ms ease; outline: none; }
+.stage[data-live] canvas { opacity: 1; }
+.stage .poster { position: absolute; top: 0; bottom: 0; right: 0; left: var(--free-left, 0px); width: calc(100% - var(--free-left, 0px)); height: 100%; object-fit: contain; pointer-events: none; }
+.stage[data-covered] .poster { visibility: hidden; }
+.stage[data-pointing] { cursor: pointer; }
+
+.words { position: absolute; z-index: 5; top: var(--bar); bottom: 0; left: 0; width: calc(max((100% - 1280px) / 2, var(--gutter)) + min(100% - 2 * var(--gutter), 1280px) * 0.41666); background: var(--paper); padding-left: max((100% - 1280px) / 2, var(--gutter)); display: flex; flex-direction: column; justify-content: center; transition: opacity 320ms var(--hand), transform 420ms var(--ease), visibility 0s; }
+.page[data-mode='walk'] .words { opacity: 0; transform: translateX(-24px); visibility: hidden; pointer-events: none; transition: opacity 240ms var(--hand), transform 320ms var(--hand), visibility 0s 320ms; }
+.intro, .placard { padding-right: var(--s-48); padding-block: var(--s-32); max-height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.page[data-mode='project'] .intro { display: none; }
+
+.intro .lead { margin-top: var(--s-24); }
+.actions { margin-top: var(--s-32); display: flex; flex-wrap: wrap; gap: var(--s-12); }
+.intro .label { margin-top: var(--s-48); padding-bottom: var(--s-8); border-bottom: 1px solid var(--line); }
+.intro .more { display: none; margin-top: var(--s-24); font-size: 16px; } /* shown where the bar has no room for it */
+
+/* the list of what hangs in the frames: one row for each, the whole row pressable */
+.list li { border-bottom: 1px solid var(--line); }
+.row { width: 100%; min-height: 52px; display: grid; grid-template-columns: 28px max-content minmax(0, 1fr); align-items: baseline; gap: var(--s-12); padding: var(--s-12) var(--s-8) var(--s-12) 0; text-align: left; transition: background-color 150ms var(--hand), padding 240ms var(--hand); }
+.row .n { font-size: 13px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.row .name { font-size: 18px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; }
+.row .kind { font-size: 14px; line-height: 1.3; color: var(--muted); text-align: right; text-wrap: balance; }
+.row:hover, .row[data-near] { background: var(--paper-2); padding-left: var(--s-8); }
+
+/* ---------- a project's placard ---------- */
+.placard .back { margin-left: calc(-1 * var(--s-8)); }
+.placard .meta { margin-top: var(--s-24); }
+.placard .h2 { margin-top: var(--s-8); }
+.placard .h2:focus { outline: none; } /* it is given the keyboard's place when a placard opens, so a reader starts there; it is not a control */
+.placard .lead { margin-top: var(--s-16); }
+.placard .shot { margin-top: var(--s-24); border: 1px solid var(--line); border-radius: var(--r-8); overflow: hidden; background: var(--paper-2); aspect-ratio: 16 / 10; }
+.placard .shot img { width: 100%; height: 100%; object-fit: cover; }
+.facts { margin-top: var(--s-24); border-top: 1px solid var(--line); }
+.facts > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s-16); align-items: baseline; padding: var(--s-12) 0; border-bottom: 1px solid var(--line); }
+.facts dt { font-size: 20px; font-weight: 500; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.facts dd { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.facts .made dt { font-size: 13px; color: var(--muted); letter-spacing: 0; }
+.placard .actions { margin-top: var(--s-24); align-items: center; gap: var(--s-4) var(--s-24); }
+.placard .turn { margin-top: var(--s-32); display: flex; justify-content: space-between; gap: var(--s-16); border-top: 1px solid var(--line); padding-top: var(--s-12); }
+.placard .turn .quiet { white-space: normal; text-align: left; min-width: 0; }
+.placard .turn .quiet:last-child { text-align: right; }
+
+/* ---------- on the park ---------- */
+.tags { position: absolute; inset: 0; pointer-events: none; }
+.tag { position: absolute; left: 0; top: 0; pointer-events: auto; display: inline-flex; align-items: center; gap: var(--s-8); min-height: 32px; padding: 0 var(--s-12); border-radius: var(--r-8); background: var(--paper); border: 1px solid var(--ink); font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; will-change: transform; transition: background-color 150ms var(--hand), border-color 150ms var(--hand), opacity 200ms var(--hand); }
+.tag::after { content: ''; position: absolute; inset: -7px; }   /* 44 px to the touch */
+.tag .n { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tag:hover, .tag[data-near] { background: #fff; }
+.tag[data-kind='dot'] { min-width: 28px; min-height: 28px; padding: 0; justify-content: center; border-radius: var(--r-8); }
+.tag[data-kind='dot'] .n { color: var(--ink); }
+.tag[data-kind='dot']::after { inset: -9px; }
+.tag .go { color: var(--accent); }
+.tag[data-away] { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 200ms var(--hand), visibility 0s 200ms; } /* and out of the keyboard's way */
+
+.hud { position: absolute; inset: 0; pointer-events: none; }
+.hud > * { pointer-events: auto; }
+.btn.on-stage { position: absolute; top: var(--s-24); left: max((100% - 1280px) / 2, var(--gutter)); border-color: var(--ink); }
+.keys { position: absolute; bottom: var(--s-24); left: max((100% - 1280px) / 2, var(--gutter)); display: flex; align-items: center; gap: var(--s-8); font-size: 14px; color: var(--ink-2); background: var(--paper); border: 1px solid var(--ink); border-radius: var(--r-8); padding: var(--s-8) var(--s-12); }
+.keys kbd { font: inherit; font-size: 13px; font-weight: 500; min-width: 24px; height: 24px; display: inline-grid; place-items: center; border: 1px solid var(--edge); border-radius: 4px; background: #fff; color: var(--ink); padding: 0 4px; }
+.keys .set { display: inline-flex; gap: var(--s-4); }
+.stage:not([data-live]) .keys { display: none; } /* nothing to steer until the park is there */
+.status { position: absolute; right: var(--s-24); bottom: var(--s-24); font-size: 13px; font-weight: 500; color: var(--muted); background: var(--paper); border: 1px solid var(--ink); padding: var(--s-4) var(--s-8); border-radius: var(--r-8); }
+.status:empty { display: none; }
+
+.noscript { position: fixed; inset: auto 0 0 0; z-index: 40; background: var(--ink); color: var(--paper); padding: var(--s-16) var(--s-24); font-size: 16px; }
+
+/* ---------- arriving: once, when the page loads ---------- */
+.title .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.title .line > span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .title .line > span { animation: rise 700ms var(--ease) both; }
+  .title .line:nth-child(2) > span { animation-delay: 80ms; }
+  .rise { animation: up 520ms var(--ease) both; }
+  .intro .lead.rise { animation-delay: 180ms; }
+  .intro .actions.rise { animation-delay: 240ms; }
+  .intro .label.rise { animation-delay: 300ms; }
+  .intro .list.rise { animation-delay: 360ms; }
+  .placard[data-in] > * { animation: up 420ms var(--ease) both; }
+  .placard[data-in] > :nth-child(2) { animation-delay: 40ms; }
+  .placard[data-in] > :nth-child(3) { animation-delay: 80ms; }
+  .placard[data-in] > :nth-child(n + 4) { animation-delay: 120ms; }
+}
+.arrived .title .line > span, .arrived .rise { animation: none; }
+@keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  /* no transitions at all (not merely very short ones: a thing that becomes visible has to be so at once, so the
+     keyboard can be put on it), and the arriving is over as soon as it starts */
+  *, *::before, *::after { transition: none !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; }
+}
+
+/* ---------- smaller windows ---------- */
+@media (max-width: 1100px) {
+  :root { --gutter: 48px; }
+  .title { font-size: 56px; }
+  .row .kind { display: none; }
+}
+@media (max-width: 859px) {
+  :root { --gutter: 24px; --bar: 56px; }
+  .title { font-size: 38px; letter-spacing: -0.03em; }
+  .h2 { font-size: 30px; }
+  .h3 { font-size: 24px; }
+  .lead { font-size: 18px; }
+  /* the park on top, the words under it; walking, the park has the whole window */
+  .page { height: auto; min-height: 100svh; display: flex; flex-direction: column; }
+  .stage { position: sticky; inset: auto; top: var(--bar); height: 46svh; min-height: 260px; flex: none; order: -1; z-index: 2; border-bottom: 1px solid var(--line); }
+  .page[data-mode='walk'] .stage { height: calc(100svh - var(--bar)); border-bottom: 0; }
+  .page[data-mode='project'] .stage { height: 38svh; }
+  .stage .poster { left: 0; width: 100%; }
+  .words { position: static; width: auto; padding: 0 var(--gutter); display: block; transform: none !important; }
+  .page[data-mode='walk'] .words { display: none; }
+  .intro, .placard { padding-right: 0; padding-block: var(--s-32) var(--s-48); max-height: none; overflow: visible; }
+  .intro .label { margin-top: var(--s-32); }
+  .row .kind { display: block; }
+  .btn.on-stage { top: var(--s-12); left: var(--s-12); }
+  .keys { left: var(--s-12); bottom: var(--s-12); }
+  .status { right: var(--s-12); bottom: var(--s-12); }
+  .bar-links { gap: var(--s-12); }
+  .bar-links .link { display: none; }
+  .intro .more { display: block; }
+  .brand { font-size: 16px; }
+}
+@media (max-width: 420px) {
+  .row { grid-template-columns: 24px minmax(0, 1fr); }
+  .row .name { white-space: normal; }
+  .row .kind { grid-column: 2; text-align: left; }
+}
+/* a wide window that is not tall (most laptops): the same page, set closer, so the list still ends on the screen */
+@media (max-height: 880px) and (min-width: 860px) {
+  .title { font-size: 56px; }
+  .intro .label { margin-top: var(--s-32); }
+  .row { min-height: 44px; padding-block: var(--s-8); }
+  .intro, .placard { padding-block: var(--s-16); }
+  .placard .meta { margin-top: var(--s-12); }
+}
+@media (max-height: 760px) and (min-width: 860px) {
+  .title { font-size: 40px; letter-spacing: -0.03em; }
+  .title .line { display: inline-block; vertical-align: top; }
+  .lead { font-size: 18px; }
+  .intro .lead { margin-top: var(--s-12); }
+  .actions { margin-top: var(--s-24); }
+  .intro .label { margin-top: var(--s-24); }
+  .intro, .placard { padding-block: var(--s-12); }
+  .h2 { font-size: 38px; }
+}
+
+/* ---------- ?poster: the park alone, for taking its picture ---------- */
+[data-poster] .bar, [data-poster] .words, [data-poster] .tags, [data-poster] .hud, [data-poster] .status, [data-poster] .poster { display: none !important; }
+[data-poster] .page { height: 100vh; min-height: 0; padding: 0; }
+[data-poster] .stage { position: absolute; inset: 0; height: auto; border: 0; }
+[data-poster], [data-poster] body, [data-poster] .stage { background: transparent; }
