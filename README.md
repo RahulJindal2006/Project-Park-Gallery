@@ -2,9 +2,29 @@
 
 A small park that you walk through in your browser. My projects hang in frames along its hedges.
 
-**Live:** https://project-park-gallery.vercel.app/
+**Live site:** https://project-park-gallery.vercel.app
 
-![The park, seen from above one corner](public/media/og-image.jpg)
+![The first screen: the title and the list of seven projects on the left, and the whole park on the right, standing on a table with a numbered tag over each frame](docs/first-screen.jpg)
+
+- **The park is mine, made in Blender.** The paving, hedges, trees, flowers, fountain, signs, frames and the small figure that walks about.
+- **Walk it or skip it.** Walk the figure round with the keys or a click, or open any project straight from the list.
+- **Each frame is a project.** Opening one swings the camera to its frame and shows the project beside the park, with links to the live site and the code.
+
+Built with three.js and Vite, in plain JavaScript.
+
+## A look at it
+
+**A project, opened.** The camera swings to its frame, and the project is beside the park.
+
+![Optima opened: its name, one line, links to its live site and source code, and a picture of it on the left; on the right, the park close up with the figure in front of the Optima frame](docs/project-open.jpg)
+
+**Walking.** The figure stays on the lawn and finds its own way round the hedges to a spot you click.
+
+![Walking mode: the park close up, the figure by the fountain, the frames along the back hedge, and a hint to use W A S D or click a spot](docs/walking.jpg)
+
+**On a phone,** the park sits above the list, and you tap where you want to go.
+
+![Two phone screens: the whole park above the title and the list, and walking mode with the hint "Tap where you want to go"](docs/phone.jpg)
 
 ## What it is
 
@@ -78,7 +98,7 @@ top how to run it.
 
 ## History
 
-The first version went up in September 2025 after ten days of work: the same park, three projects, and a figure
+The first version went up in September 2025 after about two weeks of work: the same park, three projects, and a figure
 that could walk off the edge and was then put back at the start. This version, from December 2026, is a new site
 around the same model.
 
@@ -91,3 +111,7 @@ around the same model.
 - [Fraunces](https://github.com/undercasetype/Fraunces) (SIL Open Font License), the typeface
 
 The licences that ask to be passed on with the site are in `licences/`.
+
+## Author
+
+**Rahul Jindal**, Computer Science and Business Administration at Wilfrid Laurier University. More of my work is at [rahul-jindal.vercel.app](https://rahul-jindal.vercel.app).
